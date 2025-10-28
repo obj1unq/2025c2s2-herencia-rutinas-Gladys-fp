@@ -1,6 +1,4 @@
-import gimnasia.*
 
-describe "rutinas" {
 
 //Punto 1: rutinas
 //	const correrEnLaPlaya = // Una actividad de running con intensisdad 1.2
@@ -105,4 +103,3 @@ describe "rutinas" {
 //		//Las rutinas más exigentes del clubBarrial para calamardo son maratonBA y remarEnElDelta
 //	}
 	
-}

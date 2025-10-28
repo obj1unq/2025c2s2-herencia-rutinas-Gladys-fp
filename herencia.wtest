@@ -1,0 +1,91 @@
+import rutinas.*
+import persona.*
+
+
+
+describe "rutinas" {
+
+	//Punto 1: rutinas
+	const correrEnLaPlaya = new Running(intensidad = 1.2, tiempo = 5)
+	const maratonBA = new Maraton(intensidad = 1.5, tiempo = 5)
+	const remarEnElDelta = new Remo(tiempo = 5, intensidad = 1.3)
+	const remarEnCaminoRemeros = new RemoDeCompeticion(tiempo = 5, intensidad = 1.7)
+
+	// Rutinas intensas
+	const correrEnLaPlayaIntenso = new Running(intensidad = 1.2, tiempo = 90)
+	const maratonBAIntenso = new Maraton(intensidad = 1.5, tiempo = 90)
+	const remarEnElDeltaIntenso = new Remo(tiempo = 90, intensidad = 1.3)
+	const remarEnCaminoRemerosIntenso = new RemoDeCompeticion(tiempo = 90, intensidad = 1.7)	
+
+	//Punto 2: personas
+	const calamardo = new Sedentaria(peso = 60, rutina = correrEnLaPlaya)
+	const bob = new Atletas(peso = 40, rutina = correrEnLaPlaya)
+
+	//Punto 3: clubes
+	//const recreo = //un predio con correrEnLaPlaya y maratonBA
+	//const nautico = //un predio con remarEnElDelta y remarEnCaminoRemeros
+	//const clubBarrial = //un club con recreo y nautico
+
+// PUNTO 1
+	test "1.1 consulta running" {
+     	assert.equals(360, correrEnLaPlaya.caloriasQuemadas() )
+		assert.equals(10200, correrEnLaPlayaIntenso.caloriasQuemadas() )
+	}
+	test "1.2 consulta maraton" {
+		assert.equals(900, maratonBA.caloriasQuemadas() )
+		assert.equals(25500, maratonBAIntenso.caloriasQuemadas() )  
+	}
+	test "1.3 consulta remo" {
+		assert.equals(520, remarEnElDelta.caloriasQuemadas() )
+		assert.equals(9360, remarEnElDeltaIntenso.caloriasQuemadas() )
+	}
+	test "1.4 consulta remo competitivo" {
+		assert.equals(510, remarEnCaminoRemeros.caloriasQuemadas() )
+		assert.equals(12750, remarEnCaminoRemerosIntenso.caloriasQuemadas() )
+	}
+	
+
+}
+	describe "Personas" {
+		const correrEnLaPlaya = new Running(intensidad = 1.2, tiempo = 5)
+		const calamardo = new Sedentaria(peso = 60, rutina = correrEnLaPlaya)
+
+		const maratonBA = new Maraton(intensidad = 1.5, tiempo = 5)
+		const calamardo2 = new Sedentaria(peso = 60, rutina = maratonBA)
+
+		const remarEnElDelta = new Remo(tiempo = 5, intensidad = 1.3)
+		const calamardo3 = new Sedentaria(peso = 60, rutina = remarEnElDelta)
+
+		const remarEnCaminoRemeros = new RemoDeCompeticion(tiempo = 5, intensidad = 1.7)
+		const calamardo4 = new Sedentaria(peso = 60, rutina = remarEnCaminoRemeros)
+
+	  test "probandoPersonas" {
+		assert.equals(59.948, calamardo.realizarRutina().truncate(3) )
+		assert.equals(59.871, calamardo2.realizarRutina().truncate(3) )
+		assert.equals(59.925, calamardo3.realizarRutina().truncate(3) )
+		assert.equals(59.927, calamardo4.realizarRutina().truncate(3) )
+	  }
+	}
+
+	describe "Personas Atletas" {
+		const correrEnLaPlaya = new Running(intensidad = 1.2, tiempo = 90)
+		const bob = new Atletas(peso = 40, rutina = correrEnLaPlaya)
+
+		const maratonBA = new Maraton(intensidad = 1.5, tiempo = 90)
+		const bob2 = new Atletas(peso = 40, rutina = maratonBA)
+
+		const remarEnElDelta = new Remo( intensidad = 1.3, tiempo = 90)
+		const bob3 = new Atletas(peso = 40, rutina = remarEnElDelta)
+
+		const remarEnCaminoRemeros = new RemoDeCompeticion(tiempo = 90, intensidad = 1.7)
+		const bob4 = new Atletas(peso = 40, rutina = remarEnCaminoRemeros)
+
+	  test "probandoPersonas" {
+		assert.equals(39.725, bob.realizarRutina().truncate(3) )
+		assert.equals(37.812, bob2.realizarRutina().truncate(3) )
+		assert.equals(40, bob3.realizarRutina().truncate(3) )
+		assert.equals(39.406, bob4.realizarRutina().truncate(3) )
+	  }
+	}
+
+
